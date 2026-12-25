@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.GitPushAndroid" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/git_orange</item>
+        <item name="colorPrimaryVariant">@color/git_orange_dark</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">@color/git_orange</item>
+        <item name="android:windowBackground">#FFFFFF</item>
+    </style>
+</resources>

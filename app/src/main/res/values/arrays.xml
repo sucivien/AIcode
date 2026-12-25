@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="add_modes">
+        <item>全部文件（git add -A）</item>
+        <item>仅已跟踪修改（git add -u）</item>
+        <item>仅所选内容</item>
+    </string-array>
+    <string-array name="build_types">
+        <item>debug（调试包）</item>
+        <item>release（发布包）</item>
+    </string-array>
+    <string-array name="build_langs">
+        <item>全部语言</item>
+        <item>仅中文（zh / zh-rCN）</item>
+    </string-array>
+    <string-array name="build_formats">
+        <item>APK（单文件，可直接安装）</item>
+        <item>AAB（应用商店发布格式）</item>
+        <item>APKS（bundletool 分包集）</item>
+        <item>XAPK（APKPure 容器）</item>
+        <item>APKM（APKMirror 容器）</item>
+    </string-array>
+</resources>

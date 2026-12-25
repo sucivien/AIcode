@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="git_orange">#F05033</color>
+    <color name="git_orange_dark">#C1392B</color>
+    <color name="git_orange_light">#FFE9E3</color>
+    <color name="log_bg">#F7F7F7</color>
+    <color name="text_main">#222222</color>
+    <color name="text_sub">#777777</color>
+</resources>

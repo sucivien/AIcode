@@ -1,0 +1,88 @@
+name: Android 自动构建
+
+# 两种触发方式：
+# 1) 手机端推送时带上 build-config.json，push 事件自动按配置构建（推荐，不需要 PAT workflow 权限）
+# 2) 在 Actions 页面手动选参数，或由 App 调用 workflow_dispatch 主动触发
+on:
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: '构建类型'
+        required: true
+        default: 'debug'
+        type: choice
+        options: [debug, release]
+      language:
+        description: '语言资源（zh=只保留中文包）'
+        required: true
+        default: 'all'
+        type: choice
+        options: [all, zh]
+      format:
+        description: '产物格式'
+        required: true
+        default: 'apk'
+        type: choice
+        options: [apk, aab, apks, xapk, apkm]
+      unzip_zip:
+        description: '自动解压仓库里的 zip 源码包'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+      create_release:
+        description: '把产物发布到 GitHub Release'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['true', 'false']
+  push:
+    paths:
+      - 'build-config.json'
+      - '*.zip'
+      - '**/*.zip'
+      - '.github/workflows/android-build.yml'
+      - 'scripts/ci_build.py'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 准备 Android SDK
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+
+      - name: 读取配置并构建
+        env:
+          GP_BUILD_TYPE: ${{ inputs.build_type }}
+          GP_LANG: ${{ inputs.language }}
+          GP_FORMAT: ${{ inputs.format }}
+          GP_UNZIP: ${{ inputs.unzip_zip }}
+          GP_CREATE_RELEASE: ${{ inputs.create_release }}
+        run: python3 scripts/ci_build.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-build-${{ github.run_number }}
+          path: out/
+          if-no-files-found: warn
+
+      - name: 发布 Release
+        if: ${{ hashFiles('out/create_release.flag') != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          files=$(find out -maxdepth 1 -type f ! -name 'create_release.flag' | tr '\n' ' ')
+          gh release create "build-${{ github.run_number }}" $files \
+            --title "自动构建 #${{ github.run_number }}" \
+            --notes "由 Git Push 安卓版自动构建" || true

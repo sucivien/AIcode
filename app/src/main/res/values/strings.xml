@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Git Push</string>
+    <string name="push">🚀 开始推送</string>
+    <string name="settings">推送设置</string>
+    <string name="help">使用说明</string>
+    <string name="check_update">检查更新</string>
+    <string name="about">关于</string>
+    <string name="clear_log">清空日志</string>
+    <string name="share_log">导出日志</string>
+    <string name="save">保存设置</string>
+    <string name="reset">恢复默认</string>
+</resources>

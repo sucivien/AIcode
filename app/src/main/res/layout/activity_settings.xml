@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="提交选项"
+                android:textColor="@color/git_orange_dark"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <CheckBox android:id="@+id/cbTemplateEnabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="启用提交信息模板 {date} {time} {branch}" />
+            <EditText android:id="@+id/etTemplate" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Auto push {date} {time}" android:textSize="13sp" />
+            <CheckBox android:id="@+id/cbAllowEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="允许空提交（allow-empty）" />
+            <CheckBox android:id="@+id/cbAmend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="追加到上次提交（amend）" />
+            <CheckBox android:id="@+id/cbDiffPreview" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送前显示改动概览" />
+            <CheckBox android:id="@+id/cbAutoGc" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="提交前整理仓库（gc）" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="推送行为"
+                android:textColor="@color/git_orange_dark"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="git add 方式" android:textSize="13sp" />
+            <Spinner android:id="@+id/spAddMode" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/add_modes" />
+            <CheckBox android:id="@+id/cbPullBeforePush" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送前先拉取并变基（pull --rebase）" />
+            <CheckBox android:id="@+id/cbPushTags" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="同时推送标签（tags）" />
+            <EditText android:id="@+id/etAutoTag" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="自动标签名（留空不打）" android:textSize="13sp" />
+            <EditText android:id="@+id/etRetry" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="推送失败重试次数（0=不重试）" android:inputType="number" android:textSize="13sp" />
+            <CheckBox android:id="@+id/cbMirror" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="镜像同步：删除工作区中已不存在的文件" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Git 身份（仓库未配置时自动写入）"
+                android:textColor="@color/git_orange_dark"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <EditText android:id="@+id/etUserName" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="默认 user.name" android:textSize="13sp" />
+            <EditText android:id="@+id/etUserEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="默认 user.email" android:inputType="textEmailAddress" android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="网络"
+                android:textColor="@color/git_orange_dark"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <CheckBox android:id="@+id/cbUseProxy" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="使用 HTTP/HTTPS 代理" />
+            <EditText android:id="@+id/etProxyUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="http://127.0.0.1:7890" android:inputType="textUri" android:textSize="13sp" />
+            <EditText android:id="@+id/etUpdateUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="检查更新的 JSON 地址（可留空）" android:inputType="textUri" android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="日志、确认与提醒"
+                android:textColor="@color/git_orange_dark"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <CheckBox android:id="@+id/cbLogTimestamp" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="日志显示时间戳" />
+            <CheckBox android:id="@+id/cbSaveLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="日志保存到文件（可导出）" />
+            <CheckBox android:id="@+id/cbConfirmPush" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送前确认" />
+            <CheckBox android:id="@+id/cbConfirmForce" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="强制推送二次确认" />
+            <CheckBox android:id="@+id/cbNotifyDone" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送结束后发通知" />
+            <CheckBox android:id="@+id/cbPlaySound" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送结束播放提示音" />
+            <CheckBox android:id="@+id/cbRememberPath" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="记住上次选择的路径" />
+            <EditText android:id="@+id/etLogMaxLines" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="日志最大行数（默认 1000）" android:inputType="number" android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="自动构建（配置随 push 下发，由 CI 执行）"
+                android:textColor="@color/git_orange_dark"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="手机端不能跑 Gradle，构建在 GitHub Actions 上完成。需先把 .github/workflows/android-build.yml 和 scripts/ci_build.py 放进仓库根目录。"
+                android:textColor="@color/text_sub"
+                android:textSize="11sp" />
+
+            <CheckBox android:id="@+id/cbAutoBuild" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="启用自动构建（推送时写 build-config.json）" />
+            <CheckBox android:id="@+id/cbAutoUnzip" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送前自动解压 zip 源码包（不再把 zip 推上去）" />
+            <CheckBox android:id="@+id/cbDispatchWorkflow" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="推送后主动触发 workflow_dispatch（需 PAT 带 workflow 权限）" />
+            <CheckBox android:id="@+id/cbCreateRelease" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="构建完成后发布到 GitHub Release" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="构建类型" android:textSize="13sp" />
+            <Spinner android:id="@+id/spBuildType" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/build_types" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="语言资源" android:textSize="13sp" />
+            <Spinner android:id="@+id/spBuildLang" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/build_langs" />
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="产物格式" android:textSize="13sp" />
+            <Spinner android:id="@+id/spBuildFormat" android:layout_width="match_parent" android:layout_height="wrap_content" android:entries="@array/build_formats" />
+
+            <EditText android:id="@+id/etWorkflow" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="工作流文件名（android-build.yml）" android:textSize="13sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <Button
+            android:id="@+id/btnReset"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/reset" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/save" />
+    </LinearLayout>
+</LinearLayout>
