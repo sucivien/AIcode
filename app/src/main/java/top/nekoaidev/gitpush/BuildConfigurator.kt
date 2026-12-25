@@ -91,10 +91,13 @@ object BuildConfigurator {
 
     /** 应用内工作区里若还留着 zip 源码包，推送前也自动解压。 */
     fun unzipWorkspaceZips(ctx: Context, ws: File, emit: (String) -> Unit): Boolean {
-        val zips = ws.listFiles()?.filter { it.isFile && it.name.endsWith(".zip", true) } ?: return false
+        // 注意：filter 返回的是「可能为空的 List」，不是 null，不能用 ?: return false 兜底，
+        // 否则空列表上调用 first() 会抛 NoSuchElementException: List is empty.
+        val z = ws.listFiles()?.filter { it.isFile && it.name.endsWith(".zip", true) }
+            ?.firstOrNull() ?: return false
         val tmp = File(ctx.cacheDir, "gp_source.zip")
-        zips.first().copyTo(tmp, overwrite = true)
-        emit("🗜 工作区发现 ${zips.first().name}，推送前自动解压")
+        z.copyTo(tmp, overwrite = true)
+        emit("🗜 工作区发现 ${z.name}，推送前自动解压")
         extract(tmp, ws, emit)
         tmp.delete()
         return true

@@ -146,6 +146,7 @@ class GitEngine(
             var addTarget = "."
             var effectiveUri = pathUri
             var effectiveSingle = singleFile
+            var justUnzipped = false
             val picked = pathUri
             if (cfg.autoBuild && cfg.autoUnzip && picked != null && singleFile &&
                 BuildConfigurator.isZipUri(ctx, picked)
@@ -153,12 +154,14 @@ class GitEngine(
                 if (BuildConfigurator.unzipToWorkspace(ctx, picked, emit)) {
                     effectiveUri = null
                     effectiveSingle = false
+                    justUnzipped = true
                 }
             }
             when {
                 effectiveUri == null -> {
                     ws = SafCopier.workspace(ctx)
-                    if (cfg.autoBuild && cfg.autoUnzip) {
+                    // 刚从 zip 解压过就别再扫一次，否则会把刚解压的内容又清掉重来
+                    if (cfg.autoBuild && cfg.autoUnzip && !justUnzipped) {
                         BuildConfigurator.unzipWorkspaceZips(ctx, ws, emit)
                     }
                     emit("📂 使用应用内工作区：${ws.absolutePath}")
@@ -363,13 +366,14 @@ class GitEngine(
                 true
             } else {
                 emit("⚠️ 推送失败，请查看上方日志找原因（多半是凭证或分支冲突）")
+                emit("   若出现 REJECTED_NONFASTFORWARD / 历史不一致：勾一次「强制推送」重试，或关闭「推送前先拉取并变基」")
                 status("❌ 推送失败")
                 if (cfg.playSound) beep(false)
                 if (cfg.desktopNotify) notify(false)
                 false
             }
         } catch (e: Exception) {
-            emit("❌ 发生异常：${friendly(e)}")
+            emit("❌ 发生异常：${friendly(e)}（${e.javaClass.simpleName}）")
             status("❌ 出错")
             return false
         } finally {
